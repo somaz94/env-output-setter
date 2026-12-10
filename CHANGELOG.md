@@ -2,6 +2,40 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.9.1](https://github.com/somaz94/env-output-setter/compare/v1.9.0...v1.9.1) (2026-12-10)
+
+### Bug Fixes
+
+- pin the runtime alpine image instead of latest ([a46c715](https://github.com/somaz94/env-output-setter/commit/a46c7150099eb477c3c75831fc62708561806442))
+
+### Builds
+
+- build and test with Go 1.27 from go.mod ([9d932fd](https://github.com/somaz94/env-output-setter/commit/9d932fde8468aa01b320ab09176d457c1ee519f9))
+- **deps:** bump golang in the docker-minor group (#17) ([#17](https://github.com/somaz94/env-output-setter/pull/17)) ([4a885fb](https://github.com/somaz94/env-output-setter/commit/4a885fbcec964067ce4087eeef70d1b7f5af6a94))
+
+### Continuous Integration
+
+- deduplicate identical commit lines in release notes ([1f5a703](https://github.com/somaz94/env-output-setter/commit/1f5a703e3bc2a2e625f62f6deb5b9b1c24ab2b6e))
+- ignore actionlint errors for outputs the action names at runtime ([e3f8a94](https://github.com/somaz94/env-output-setter/commit/e3f8a948a9c8a03635d7b2cccf1bc32ddaa847a9))
+- correct stale image-seeding comments ([cb63804](https://github.com/somaz94/env-output-setter/commit/cb63804ba03e076b285d928c5053823731b09bca))
+- trim redundant comments in gitlab-mirror workflow ([f33b153](https://github.com/somaz94/env-output-setter/commit/f33b1530a16a761a4516da83eec4b347390cd8d0))
+- correct the image-seeding comment in the release workflow ([2af0009](https://github.com/somaz94/env-output-setter/commit/2af000952c041a5fda371906a02e97f996c524e5))
+- retry mirror pushes on transient remote failures ([0c98037](https://github.com/somaz94/env-output-setter/commit/0c9803774d39d6af9813dc484e64db20577c5b42))
+- drop the dead issue-close trigger from changelog generation ([c08e969](https://github.com/somaz94/env-output-setter/commit/c08e9698cd8a2f77e222bbc9fbd66a16b12a7b8d))
+- skip release-triggered runs on the image-seeding dispatch ([5c16798](https://github.com/somaz94/env-output-setter/commit/5c16798d7cf1d7fc78267b029ea5ecb8e022c9fa))
+
+### Chores
+
+- bump the action image to v1.9.1 ([3923922](https://github.com/somaz94/env-output-setter/commit/39239226095c3b5884473e1691a6fe1cb0c1de2a))
+- correct the TARGETARCH comment in the Dockerfile ([6501ec9](https://github.com/somaz94/env-output-setter/commit/6501ec90d68379cc58f3ec2a615c6dd030cfb05c))
+- trim boilerplate comments in repo config ([2fae262](https://github.com/somaz94/env-output-setter/commit/2fae2620da75a1e7b6a955e04e5c3aaba14f4142))
+
+### Contributors
+
+- somaz
+
+<br/>
+
 ## [v1.9.0](https://github.com/somaz94/env-output-setter/compare/v1.8.1...v1.9.0) (2026-08-07)
 
 ### Performance Improvements
