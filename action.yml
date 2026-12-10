@@ -114,7 +114,7 @@ runs:
   # (~31s). Subtle: this version's image must be published (release.yml
   # workflow_dispatch) before its git tag is pushed, and a runner can pull only
   # the pushed platforms (linux/amd64, linux/arm64).
-  image: docker://ghcr.io/somaz94/env-output-setter:v1.9.0
+  image: docker://ghcr.io/somaz94/env-output-setter:v1.9.1
   env:
     ENV_KEY: ${{ inputs.env_key }}
     ENV_VALUE: ${{ inputs.env_value }}
