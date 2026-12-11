@@ -67,8 +67,8 @@ tag push v* → Create release
 
 ### CI Structure
 ```
-unit-tests ─┐
-test-local ──→ build-and-push-docker → test-action → ... → ci-result
+test-local → ci-prelude ─────────────────────────────────┐
+integration jobs (test-*, uses: ./.action, in parallel) ─┴→ ci-result
 ```
 
 ## Conventions

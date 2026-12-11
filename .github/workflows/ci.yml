@@ -60,12 +60,22 @@ jobs:
         with:
           fetch-depth: 10
 
+      - name: Stage the action from this commit
+        # ./ would run the image pinned in action.yml, not this commit's code.
+        run: |
+          set -euo pipefail
+          mkdir .action
+          git archive HEAD | tar -x -C .action
+          sed -i -E "s|^(\s*image:\s*)docker://.*|\1'Dockerfile'|" .action/action.yml
+          grep -qE "^\s*image: 'Dockerfile'$" .action/action.yml
+          echo '/.action/' >> .git/info/exclude
+
       - name: Configure Git Safe Directory
         run: git config --global --add safe.directory ${{ github.workspace }}
 
       - name: Test Local Action
         id: set_variables
-        uses: ./
+        uses: ./.action
         with:
           env_key: test1,test2
           env_value: somaz,gomaz
@@ -87,9 +97,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Stage the action from this commit
+        # ./ would run the image pinned in action.yml, not this commit's code.
+        run: |
+          set -euo pipefail
+          mkdir .action
+          git archive HEAD | tar -x -C .action
+          sed -i -E "s|^(\s*image:\s*)docker://.*|\1'Dockerfile'|" .action/action.yml
+          grep -qE "^\s*image: 'Dockerfile'$" .action/action.yml
+          echo '/.action/' >> .git/info/exclude
+
       - name: Test Multiline
         id: test_multi
-        uses: ./
+        uses: ./.action
         with:
           env_key: |
             MULTI_KEY1,
@@ -130,12 +150,22 @@ jobs:
         with:
           fetch-depth: 10
 
+      - name: Stage the action from this commit
+        # ./ would run the image pinned in action.yml, not this commit's code.
+        run: |
+          set -euo pipefail
+          mkdir .action
+          git archive HEAD | tar -x -C .action
+          sed -i -E "s|^(\s*image:\s*)docker://.*|\1'Dockerfile'|" .action/action.yml
+          grep -qE "^\s*image: 'Dockerfile'$" .action/action.yml
+          echo '/.action/' >> .git/info/exclude
+
       - name: Configure Git Safe Directory
         run: git config --global --add safe.directory ${{ github.workspace }}
 
       - name: Set Environment and Output Variables
         id: set_variables
-        uses: ./
+        uses: ./.action
         with:
           # Basic key-value settings
           env_key: test1:test2
@@ -168,7 +198,7 @@ jobs:
 
       # Error handling
       - name: Check for Errors
-        if: steps.set_variables.outputs.action_status == 'failure'
+        if: steps.set_variables.outputs.action_status != 'success'
         run: |
           echo "Error occurred: ${{ steps.set_variables.outputs.error_message }}"
           exit 1
@@ -183,12 +213,22 @@ jobs:
         with:
           fetch-depth: 10
 
+      - name: Stage the action from this commit
+        # ./ would run the image pinned in action.yml, not this commit's code.
+        run: |
+          set -euo pipefail
+          mkdir .action
+          git archive HEAD | tar -x -C .action
+          sed -i -E "s|^(\s*image:\s*)docker://.*|\1'Dockerfile'|" .action/action.yml
+          grep -qE "^\s*image: 'Dockerfile'$" .action/action.yml
+          echo '/.action/' >> .git/info/exclude
+
       - name: Configure Git Safe Directory
         run: git config --global --add safe.directory ${{ github.workspace }}
 
       - name: Test Value Transformation and Masking
         id: set_variables
-        uses: ./
+        uses: ./.action
         with:
           # Basic key-value settings
           env_key: API_KEY,USERNAME,PASSWORD,URL_PARAM
@@ -238,7 +278,7 @@ jobs:
 
       # Error handling
       - name: Check for Errors
-        if: steps.set_variables.outputs.action_status == 'failure'
+        if: steps.set_variables.outputs.action_status != 'success'
         run: |
           echo "Error occurred: ${{ steps.set_variables.outputs.error_message }}"
           exit 1
@@ -253,12 +293,22 @@ jobs:
         with:
           fetch-depth: 10
 
+      - name: Stage the action from this commit
+        # ./ would run the image pinned in action.yml, not this commit's code.
+        run: |
+          set -euo pipefail
+          mkdir .action
+          git archive HEAD | tar -x -C .action
+          sed -i -E "s|^(\s*image:\s*)docker://.*|\1'Dockerfile'|" .action/action.yml
+          grep -qE "^\s*image: 'Dockerfile'$" .action/action.yml
+          echo '/.action/' >> .git/info/exclude
+
       - name: Configure Git Safe Directory
         run: git config --global --add safe.directory ${{ github.workspace }}
 
       - name: Test New Features
         id: set_variables
-        uses: ./
+        uses: ./.action
         with:
           # Multiline and special character test (using '::' as delimiter)
           env_key: "MULTILINE_TEXT::MAX_LENGTH_TEST::EMPTY_VALUE"
@@ -302,7 +352,7 @@ jobs:
 
       # Error handling
       - name: Check for Errors
-        if: steps.set_variables.outputs.action_status == 'failure'
+        if: steps.set_variables.outputs.action_status != 'success'
         run: |
           echo "Error occurred: ${{ steps.set_variables.outputs.error_message }}"
           exit 1
@@ -317,12 +367,22 @@ jobs:
         with:
           fetch-depth: 10
 
+      - name: Stage the action from this commit
+        # ./ would run the image pinned in action.yml, not this commit's code.
+        run: |
+          set -euo pipefail
+          mkdir .action
+          git archive HEAD | tar -x -C .action
+          sed -i -E "s|^(\s*image:\s*)docker://.*|\1'Dockerfile'|" .action/action.yml
+          grep -qE "^\s*image: 'Dockerfile'$" .action/action.yml
+          echo '/.action/' >> .git/info/exclude
+
       - name: Configure Git Safe Directory
         run: git config --global --add safe.directory ${{ github.workspace }}
 
       - name: Test JSON Support
         id: json_test
-        uses: ./
+        uses: ./.action
         with:
           env_key: CONFIG_JSON|SIMPLE_VALUE
           env_value: '{"api_url":"https://api.example.com","timeout":30,"nested":{"key1":"value1","key2":123}}|simple_text'
@@ -359,7 +419,7 @@ jobs:
 
       - name: Test Export Outputs as Environment Variables
         id: export_test
-        uses: ./
+        uses: ./.action
         with:
           env_key: ENV_ONLY_VAR
           env_value: env_value
@@ -387,7 +447,7 @@ jobs:
 
       - name: Test Complex JSON with Multiple Levels
         id: complex_json
-        uses: ./
+        uses: ./.action
         with:
           env_key: COMPLEX_CONFIG|API_SETTINGS
           env_value: '{"server":{"host":"example.com","port":8080},"auth":{"enabled":true,"methods":["oauth","basic"]},"limits":{"requests":1000,"rate":100}}|{"endpoints":[{"name":"users","path":"/api/users"},{"name":"products","path":"/api/products"}],"version":"2.0"}'
@@ -421,7 +481,7 @@ jobs:
       # Stress test: many variables with complex values
       - name: Stress Test with Many Variables
         id: stress_test
-        uses: ./
+        uses: ./.action
         with:
           env_key: VAR1,VAR2,VAR3,VAR4,VAR5,VAR6,VAR7,VAR8,VAR9,VAR10
           env_value: val1,val2,val3,val4,val5,val6,val7,val8,val9,val10
@@ -455,7 +515,7 @@ jobs:
       # Error scenario test
       - name: Test JSON Validation Errors
         id: json_error_test
-        uses: ./
+        uses: ./.action
         continue-on-error: true
         with:
           env_key: INVALID_JSON
