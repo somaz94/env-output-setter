@@ -528,17 +528,21 @@ jobs:
           fail_on_empty: true
           debug_mode: true
 
+      # Invalid JSON is a warning, not an error: the raw value is kept and no nested keys are made.
       - name: Check JSON Error Handling
+        env:
+          OUTCOME: ${{ steps.json_error_test.outcome }}
+          STATUS: ${{ steps.json_error_test.outputs.action_status }}
+          RAW_OUTPUT: ${{ steps.json_error_test.outputs.invalid_output }}
+          NESTED: ${{ env.INVALID_JSON_incomplete }}
         run: |
-          echo "Error Test Results:"
-          echo "Status: ${{ steps.json_error_test.outputs.action_status || 'N/A' }}"
-          echo "Error: ${{ steps.json_error_test.outputs.error_message || 'None' }}"
-          
-          if [[ "${{ steps.json_error_test.outcome }}" == "failure" ]]; then
-            echo "[PASS]JSON validation error correctly caused the action to fail"
-          else
-            echo "[FAIL]JSON validation error didn't cause the action to fail as expected"
-          fi
+          set -euo pipefail
+          [ "$OUTCOME" = "success" ] || { echo "[FAIL] outcome=$OUTCOME, expected success"; exit 1; }
+          [ "$STATUS" = "success" ] || { echo "[FAIL] action_status=$STATUS, expected success"; exit 1; }
+          [ "$INVALID_JSON" = '{"incomplete": "json"' ] || { echo "[FAIL] INVALID_JSON=$INVALID_JSON"; exit 1; }
+          [ "$RAW_OUTPUT" = '{"also": "incomplete' ] || { echo "[FAIL] invalid_output=$RAW_OUTPUT"; exit 1; }
+          [ -z "$NESTED" ] || { echo "[FAIL] nested key set from invalid JSON: $NESTED"; exit 1; }
+          echo "[PASS] invalid JSON kept as-is with a warning"
 
   ci-result:
     name: CI Result
